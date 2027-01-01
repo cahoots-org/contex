@@ -2,7 +2,7 @@
 # Build for the host architecture (no forced --platform), so it runs natively on
 # arm64 (Apple Silicon) instead of under x86 emulation — a large speedup for the
 # ONNX embedding path.
-FROM python:3.12-slim AS builder
+FROM python:3.15-slim AS builder
 
 # Harden APT against "Hash Sum mismatch" from proxies/pipelining
 RUN printf 'Acquire::http::Pipeline-Depth "0";\nAcquire::http::No-Cache "true";\nAcquire::BrokenProxy "true";\nAcquire::Retries "3";\n' > /etc/apt/apt.conf.d/99fixbadproxy
@@ -31,7 +31,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
     find /opt/venv -name "*.pyo" -delete
 
 # Production stage
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 # Harden APT against "Hash Sum mismatch" from proxies/pipelining
 RUN printf 'Acquire::http::Pipeline-Depth "0";\nAcquire::http::No-Cache "true";\nAcquire::BrokenProxy "true";\nAcquire::Retries "3";\n' > /etc/apt/apt.conf.d/99fixbadproxy
